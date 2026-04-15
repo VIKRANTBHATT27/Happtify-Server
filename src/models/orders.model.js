@@ -1,10 +1,8 @@
 import { Schema, model } from "mongoose";
 
-
 const orderSchema = new Schema({
     customerId: {
-        type: Schema.Types.ObjectId,
-        ref: 'Customer',
+        type: String,
         required: true
     },
     cartId: {
@@ -32,15 +30,16 @@ const orderSchema = new Schema({
         required: true,
         enum: ['Pending', 'Confirmed', 'Shipped', 'Delivered', 'Cancelled'],
     },
-    orderStatus: {
-        type: String,
-        required: true,
-        enum: ['Pending', 'Confirmed', 'Shipped', 'Delivered', 'Cancelled'],
-    },
     shippingDate: {
         type: Date,
         required: true,
     },
+
+    isActive: {
+        type: boolean,
+        required: true,
+        default: true
+    }
 }, { timestamps: true });
 
 export default model('Order', orderSchema);

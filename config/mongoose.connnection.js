@@ -1,11 +1,12 @@
 import mongoose from "mongoose";
-import { configDotenv } from "dotenv";
+import dotenv from "dotenv";
 
-configDotenv();
+dotenv.config();
 
 export const connectMongoDb = async () => {
+     const { MONGO_URI, DB_NAME } = process.env;
      try {
-          await mongoose.connect(process.env.MONGO_URI, { dbName: process.env.dbName });
+          await mongoose.connect(MONGO_URI, { dbName: DB_NAME });
           console.log("Database connection successfully !!");
      } catch (err) {
           console.log("Database connection failed!", err.message);

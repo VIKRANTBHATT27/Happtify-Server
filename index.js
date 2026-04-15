@@ -1,7 +1,27 @@
 // import xlsx from "xlsx";
 import { connectMongoDb } from "./config/mongoose.connnection.js";
+import { auth } from 'express-openid-connect';
+import express from "express"
+
+import dotenv from "dotenv";
+dotenv.config();
 
 await connectMongoDb();
+  
+
+const port = process.env.PORT || 8080;
+const app = express();
+
+
+// // Apply the auth middleware
+// app.use(auth(config));
+
+// // Home route - public
+// app.get('/', (req, res) => {
+//     res.send(req.oidc.isAuthenticated() ? 'Logged in' : 'Logged out');
+// });
+
+app.listen(port, () => console.log(`Server running at http://localhost:${port}`));
 
 // import Product from "./src/model/productModel.js";
 

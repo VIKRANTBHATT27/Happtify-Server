@@ -32,33 +32,15 @@ const productSchema = new Schema({
     },
     stockQuantity: {
         type: Number,
-        required: true,
-        min: 0
+        required: true
     },
     price: {
         type: Number,
-        required: true,
-        min: 0,
-        set: v => Math.round(v * 100) / 100,
-        validate: {
-            validator: function(v) {
-                return /^\d+(\.\d{1,2})?$/.test(v.toString());
-            },
-            message: props => `${props.value} is not a valid price (max 2 decimal places)!`
-        }
+        required: true
     },
     avg_rating: {
         type: Number,
-        required: true,
-        min: 0,
-        max: 5,
-        set: v => Math.round(v * 10) / 10,
-        validate: {
-            validator: function(v) {
-                return /^\d+(\.\d{1})?$/.test(v.toString());
-            },
-            message: props => `${props.value} is not a valid rating (max 1 decimal place)!`
-        }
+        required: true
     },
     isActive: {
         type: Boolean,

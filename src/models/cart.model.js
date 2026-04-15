@@ -1,10 +1,8 @@
 import { Schema, model } from "mongoose";
 
-
 const cartSchema = new Schema({
     customerId: {
-        type: Schema.Types.ObjectId,
-        ref: 'Customer',
+        type: String,
         required: true
     },
     products: [

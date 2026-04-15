@@ -35,7 +35,7 @@ const customerSchema = new Schema({
     pfpUrl: {
         type: String,
         required: false,
-        default: "../../public/"        //take image from public folder of default avatar
+        default: "../../public/default-pfp.jpeg"        
     },
     isActive: {
         type: Boolean,

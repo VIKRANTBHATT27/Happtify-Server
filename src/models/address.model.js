@@ -2,9 +2,8 @@ import { Schema, model } from "mongoose";
 
 const addressSchema = new Schema({
     customerId: {
-        type: Schema.Types.ObjectId,
-        ref: 'Customer',
-        required: true
+        type: String,
+        required: true,
     },
     houseNumber: {
         type: Number,
